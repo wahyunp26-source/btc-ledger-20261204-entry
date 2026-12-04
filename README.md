@@ -6,7 +6,7 @@
 
 A trading bot for the [make.fun bounty: BTC Ledger: Trade 14 Assets, Keep the Most BTC](https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4). It starts with 1 BTC of paper money and trades ETH, SOL and RAY against BTC on 15-minute candles, aiming to finish with the most BTC while keeping its worst drawdown shallow.
 
-The bot is a conservative per-asset trend follower. It keeps an exact integer replica of the house ledger, buys 25% of total holdings only after a triple-confirmed EMA uptrend (fast EMA above slow EMA, slow EMA rising, close above the fast EMA, held for two consecutive lines), sells everything when the fast EMA crosses back below the slow EMA, and then waits out a 16-line cooldown before it may re-enter. See [STRATEGY.md](STRATEGY.md) for the full description.
+The bot is a conservative per-asset trend follower. It keeps an exact integer replica of the house ledger, buys 33% of total holdings only after a triple-confirmed EMA uptrend (fast EMA above slow EMA, slow EMA rising, close above the fast EMA, held for two consecutive lines), sells everything when the fast EMA crosses back below the slow EMA, and then waits out a 16-line cooldown before it may re-enter. See [STRATEGY.md](STRATEGY.md) for the full description.
 
 ## How it runs
 

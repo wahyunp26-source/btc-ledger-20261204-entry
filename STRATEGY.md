@@ -20,9 +20,9 @@ bot's view of whether it holds an asset is identical to the house's.
 ## Indicators
 
 For each asset the bot maintains two exponential moving averages of the
-close: a fast EMA with span 12 and a slow EMA with span 48, both seeded
+close: a fast EMA with span 10 and a slow EMA with span 40, both seeded
 with the asset's first close and updated on every candle of that asset. It
-also remembers the slow EMA's value from 8 lines ago and counts how many
+also remembers the slow EMA's value from 12 lines ago and counts how many
 lines it has seen for the asset.
 
 ## Entry
@@ -30,16 +30,16 @@ lines it has seen for the asset.
 The bot considers buying an asset only when all of the following hold:
 
 - the replica ledger shows no position in that asset;
-- at least 58 lines have been seen for that asset (both EMAs are warm);
+- at least 54 lines have been seen for that asset (both EMAs are warm);
 - the asset is not in its re-entry cooldown.
 
 The entry signal itself needs three conditions at once: the fast EMA is
 above the slow EMA by more than 0.4%, the slow EMA is higher than it was
-8 lines ago (the trend itself is rising, not just the price), and the
+12 lines ago (the trend itself is rising, not just the price), and the
 current close is above the fast EMA. The signal must hold on two
 consecutive lines of that asset; on the second line the bot buys with
-`pct` 25 — a quarter of total holdings — and records the pending buy in
-the replica ledger.
+`pct` 33 — roughly a third of total holdings — and records the pending
+buy in the replica ledger.
 
 ## Exit
 

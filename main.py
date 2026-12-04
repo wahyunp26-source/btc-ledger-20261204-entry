@@ -4,9 +4,9 @@
 Reads one JSON candle line per asset per 15-minute step on stdin and writes
 exactly one JSON decision line per input line on stdout, flushed immediately.
 
-Strategy: per-asset EMA(12)/EMA(48) trend following with a triple-confirmed
-entry (fast above slow by a margin, slow rising over the last 8 lines, close
-above the fast EMA, held for 2 consecutive lines), a modest 25%-of-holdings
+Strategy: per-asset EMA(10)/EMA(40) trend following with a triple-confirmed
+entry (fast above slow by a margin, slow rising over the last 12 lines, close
+above the fast EMA, held for 2 consecutive lines), a 33%-of-holdings
 position size, and a full exit as soon as the fast EMA crosses back below
 the slow EMA, followed by a 16-line re-entry cooldown.
 
@@ -25,13 +25,13 @@ FEE_NUM = 9970
 FEE_DEN = 10_000
 SCALE = 10 ** 12
 
-FAST_SPAN = 12
-SLOW_SPAN = 48
-SLOPE_LAG = 8
-WARMUP_LINES = 58
+FAST_SPAN = 10
+SLOW_SPAN = 40
+SLOPE_LAG = 12
+WARMUP_LINES = 54
 ENTRY_MARGIN = 1.004
 CONFIRM_LINES = 2
-BUY_PCT = 25
+BUY_PCT = 33
 SELL_PCT = 100
 COOLDOWN_LINES = 16
 
